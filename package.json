@@ -1,0 +1,143 @@
+{
+  "name": "aws-cdk-self-hosted-n8n-infra",
+  "description": "Self-hosted N8N workflow automation platform deployment using AWS CDK in Queue Mode",
+  "scripts": {
+    "build": "npx projen build",
+    "bundle": "npx projen bundle",
+    "clobber": "npx projen clobber",
+    "compile": "npx projen compile",
+    "default": "npx projen default",
+    "deploy": "npx projen deploy",
+    "destroy": "npx projen destroy",
+    "diff": "npx projen diff",
+    "eject": "npx projen eject",
+    "eslint": "npx projen eslint",
+    "package": "npx projen package",
+    "post-compile": "npx projen post-compile",
+    "post-upgrade": "npx projen post-upgrade",
+    "pre-compile": "npx projen pre-compile",
+    "synth": "npx projen synth",
+    "synth:silent": "npx projen synth:silent",
+    "test": "npx projen test",
+    "test:watch": "npx projen test:watch",
+    "upgrade": "npx projen upgrade",
+    "watch": "npx projen watch",
+    "projen": "npx projen",
+    "deploy:ecr:dev": "APP_ENV=dev cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\" --all",
+    "deploy:ecr:prod": "APP_ENV=prod cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\" --all",
+    "deploy:rds:dev": "APP_ENV=dev cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\" --all",
+    "deploy:rds:prod": "APP_ENV=prod cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\" --all",
+    "deploy:redis:dev": "APP_ENV=dev cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\" --all",
+    "deploy:redis:prod": "APP_ENV=prod cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\" --all",
+    "deploy:ecs:dev": "APP_ENV=dev IMAGE_TAG=${IMAGE_TAG} cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\" --all",
+    "deploy:ecs:prod": "APP_ENV=prod IMAGE_TAG=${IMAGE_TAG} cdk deploy --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\" --all",
+    "synth:ecr:dev": "APP_ENV=dev cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\"",
+    "synth:ecr:prod": "APP_ENV=prod cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\"",
+    "synth:rds:dev": "APP_ENV=dev cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\"",
+    "synth:rds:prod": "APP_ENV=prod cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\"",
+    "synth:redis:dev": "APP_ENV=dev cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\"",
+    "synth:redis:prod": "APP_ENV=prod cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\"",
+    "synth:ecs:dev": "APP_ENV=dev IMAGE_TAG=${IMAGE_TAG} cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\"",
+    "synth:ecs:prod": "APP_ENV=prod IMAGE_TAG=${IMAGE_TAG} cdk synth --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\"",
+    "destroy:ecr:dev": "APP_ENV=dev cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\" --all",
+    "destroy:ecr:prod": "APP_ENV=prod cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/ecr/n8n-ecr.ts\" --all",
+    "destroy:rds:dev": "APP_ENV=dev cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\" --all",
+    "destroy:rds:prod": "APP_ENV=prod cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/rds/n8n-rds.ts\" --all",
+    "destroy:redis:dev": "APP_ENV=dev cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\" --all",
+    "destroy:redis:prod": "APP_ENV=prod cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/elasticache/n8n-redis.ts\" --all",
+    "destroy:ecs:dev": "APP_ENV=dev cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\" --all",
+    "destroy:ecs:prod": "APP_ENV=prod cdk destroy --app \"npx ts-node --prefer-ts-exts src/bin/ecs/n8n-ecs.ts\" --all"
+  },
+  "author": {
+    "name": "Ayhan Sipahi",
+    "email": "ayhan@sipahi.com",
+    "organization": false
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "22.7.9",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "aws-cdk": "^2",
+    "esbuild": "^0.25.11",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.4",
+    "jest": "^30.2.0",
+    "jest-junit": "^16",
+    "prettier": "^3.6.2",
+    "projen": "^0.98.4",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.205.0",
+    "constructs": "^10.0.5",
+    "source-map-support": "^0.5.21"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.0",
+  "jest": {
+    "coverageProvider": "v8",
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "jsx",
+      "ts",
+      "tsx",
+      "node"
+    ],
+    "testMatch": [
+      "**/*.test.ts",
+      "<rootDir>/@(src|test)/**/*(*.)@(spec|test).ts?(x)",
+      "<rootDir>/@(src|test)/**/__tests__/**/*.ts?(x)",
+      "<rootDir>/@(projenrc)/**/*(*.)@(spec|test).ts?(x)",
+      "<rootDir>/@(projenrc)/**/__tests__/**/*.ts?(x)"
+    ],
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "collectCoverage": false,
+    "clearMocks": true,
+    "coverageReporters": [
+      "json",
+      "lcov",
+      "clover",
+      "cobertura",
+      "text"
+    ],
+    "coverageDirectory": "coverage",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "watchPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "test-reports"
+        }
+      ]
+    ],
+    "transform": {
+      "^.+\\.[t]sx?$": [
+        "ts-jest",
+        {
+          "tsconfig": "tsconfig.dev.json"
+        }
+      ]
+    }
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"npx projen\"."
+}
